@@ -1,0 +1,68 @@
+.shell {
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-2);
+}
+
+.brand {
+  color: var(--brass);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.email {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.signout {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.signout:hover {
+  border-color: var(--steel);
+}
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.lead {
+  margin: 12px 0 0;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .email {
+    display: none;
+  }
+}

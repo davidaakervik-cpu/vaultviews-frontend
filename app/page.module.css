@@ -1,17 +1,9 @@
 .page {
-  --ink: #0b1220;
-  --ink-2: #111a2e;
-  --panel: #0f1829;
-  --line: #22304a;
-  --text: #e8ecf4;
-  --muted: #9aa7bf;
-  --brass: #c9a24b;
-  --steel: #6f86ad;
 
   min-height: 100vh;
   background: var(--ink);
   color: var(--text);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.6;
 }
 
@@ -23,7 +15,7 @@
 .page h1,
 .page h2,
 .page h3 {
-  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-weight: 600;
   letter-spacing: -0.01em;
   margin: 0;

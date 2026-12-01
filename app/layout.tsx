@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "VaultViews",
-  description: "Financial intelligence dashboard",
+  description: "Financial intelligence for banks: structured bank data with an analytical engine on top.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

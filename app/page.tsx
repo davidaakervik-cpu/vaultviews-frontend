@@ -1,6 +1,6 @@
 import styles from "./page.module.css";
 
-const LOGIN_URL = "https://app.vaultviews.com/login";
+const LOGIN_URL = "/login";
 
 const features = [
   {

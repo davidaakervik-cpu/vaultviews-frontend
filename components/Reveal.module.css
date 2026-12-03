@@ -1,0 +1,17 @@
+.reveal {
+  margin: 0;
+  font-family: var(--font-display, var(--font-sans));
+  font-weight: 300;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.word {
+  color: #3b4963;
+  transition: color 0.35s ease;
+}
+
+.word.on {
+  color: #f1f4fa;
+}

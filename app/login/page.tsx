@@ -1,40 +1,42 @@
-import { createClient } from "@/lib/supabaseServer"
+import Link from "next/link";
+import Logo from "@/components/Logo";
+import LoginForm from "./LoginForm";
+import styles from "./login.module.css";
+import { dict, homePath, parseLang } from "@/lib/i18n";
 
-export default function LoginPage() {
-  async function signIn(formData: FormData) {
-    "use server"
+export const metadata = { title: "Sign in | VaultViews" };
 
-    const email = formData.get("email") as string
-    const supabase = createClient()
-
-    await supabase.auth.signInWithOtp({
-      email,
-      options: {
-        emailRedirectTo: "https://app.vaultviews.com/auth/callback",
-      },
-    })
-  }
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; lang?: string }>;
+}) {
+  const { error, lang: langParam } = await searchParams;
+  const lang = parseLang(langParam);
+  const t = dict[lang].login;
 
   return (
-    <div className="flex items-center justify-center h-screen">
-      <form action={signIn} className="flex flex-col gap-4">
-        <h1 className="text-2xl font-semibold">Sign in</h1>
+    <main className={styles.wrap} lang={dict[lang].htmlLang}>
+      <div className={styles.card}>
+        <Link href={homePath(lang)} className={styles.brand} aria-label="VaultViews">
+          <Logo height={40} />
+        </Link>
+        <h1 className={styles.title}>{t.title}</h1>
+        <p className={styles.lead}>{t.lead}</p>
 
-        <input
-          type="email"
-          name="email"
-          placeholder="you@example.com"
-          className="border px-3 py-2 rounded"
-          required
-        />
+        {error === "link" && (
+          <p className={styles.error} role="alert">
+            {t.invalidLink}
+          </p>
+        )}
 
-        <button
-          type="submit"
-          className="bg-black text-white px-4 py-2 rounded"
-        >
-          Send magic link
-        </button>
-      </form>
-    </div>
-  )
+        <LoginForm lang={lang} t={t} />
+
+        <p className={styles.foot}>{t.foot}</p>
+        <Link href={homePath(lang)} className={styles.back}>
+          ← {t.back}
+        </Link>
+      </div>
+    </main>
+  );
 }

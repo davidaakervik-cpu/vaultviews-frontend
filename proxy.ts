@@ -8,9 +8,28 @@ function redirect(request: NextRequest, pathname: string) {
   return NextResponse.redirect(url);
 }
 
+/**
+ * The landing page is not public yet. On the live domain the front page sends
+ * visitors straight to the sign-in page; preview URLs still show the landing page.
+ * Set LANDING_PUBLIC=true in Vercel to open it up.
+ */
+function landingIsHidden(request: NextRequest) {
+  if (process.env.LANDING_PUBLIC === "true") return false;
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(":")[0];
+  return host === "vaultviews.com" || host.endsWith(".vaultviews.com");
+}
+
 export async function proxy(request: NextRequest) {
-  const { response, user, aal } = await updateSession(request);
   const { pathname } = request.nextUrl;
+
+  if ((pathname === "/" || pathname === "/no") && landingIsHidden(request)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.search = pathname === "/no" ? "?lang=no" : "";
+    return NextResponse.redirect(url);
+  }
+
+  const { response, user, aal } = await updateSession(request);
 
   // The analytical engine and the two-step page are for signed-in users only.
   if (!user && (pathname.startsWith("/app") || pathname === "/mfa")) {
@@ -36,5 +55,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/app/:path*", "/login", "/mfa"],
+  matcher: ["/", "/no", "/app/:path*", "/login", "/mfa"],
 };

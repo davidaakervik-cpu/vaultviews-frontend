@@ -18,7 +18,7 @@ export type MacroRow = {
 
 export type Point = { t: number; v: number };
 
-export type MacroResult = { rows: MacroRow[] | null; reason?: "env" | "query" | "empty" | "exception" };
+export type MacroResult = { rows: MacroRow[] | null; reason?: "env" | "query" | "empty" | "exception"; detail?: string };
 
 /**
  * Reads the public, read-only chart view (public.public_macro_chart_data).
@@ -50,7 +50,7 @@ export async function getMacroRows(): Promise<MacroResult> {
 
     if (error) {
       console.error("[macro] query failed:", error.message);
-      return { rows: null, reason: "query" };
+      return { rows: null, reason: "query", detail: String(error.message).slice(0, 160) }; // TEMP-DEBUG
     }
     if (!data || data.length === 0) {
       console.error("[macro] query returned no rows");

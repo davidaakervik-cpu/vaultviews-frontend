@@ -9,9 +9,9 @@ const STEEL = "#7f9cc9";
 export default async function Landing({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const login = loginPath(lang);
-  const { rows, reason } = await getMacroRows();
+  const { rows, reason, detail } = await getMacroRows();
 
-  let charts: React.ReactNode = <p className={styles.unavailable} data-reason={reason}>{t.insights.unavailable}</p>;
+  let charts: React.ReactNode = <p className={styles.unavailable} data-reason={reason} data-detail={detail}>{t.insights.unavailable}</p>;
   let sourceNote: string | null = null;
 
   if (rows) {

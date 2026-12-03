@@ -1,34 +1,40 @@
 import Link from "next/link";
 import LoginForm from "./LoginForm";
 import styles from "./login.module.css";
+import { dict, homePath, parseLang } from "@/lib/i18n";
 
 export const metadata = { title: "Sign in | VaultViews" };
 
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; lang?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, lang: langParam } = await searchParams;
+  const lang = parseLang(langParam);
+  const t = dict[lang].login;
 
   return (
-    <main className={styles.wrap}>
+    <main className={styles.wrap} lang={dict[lang].htmlLang}>
       <div className={styles.card}>
-        <Link href="/" className={styles.brand}>
+        <Link href={homePath(lang)} className={styles.brand}>
           VaultViews
         </Link>
-        <h1 className={styles.title}>Sign in</h1>
-        <p className={styles.lead}>Enter your email and we will send you a one-time sign-in link.</p>
+        <h1 className={styles.title}>{t.title}</h1>
+        <p className={styles.lead}>{t.lead}</p>
 
         {error === "link" && (
           <p className={styles.error} role="alert">
-            That link is invalid or has expired. Request a new one below.
+            {t.invalidLink}
           </p>
         )}
 
-        <LoginForm />
+        <LoginForm lang={lang} t={t} />
 
-        <p className={styles.foot}>Access is by invitation.</p>
+        <p className={styles.foot}>{t.foot}</p>
+        <Link href={homePath(lang)} className={styles.back}>
+          ← {t.back}
+        </Link>
       </div>
     </main>
   );

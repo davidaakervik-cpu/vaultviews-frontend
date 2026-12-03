@@ -2,11 +2,12 @@
 
 import { useActionState } from "react";
 import { signIn, type LoginState } from "./actions";
+import type { Dict, Lang } from "@/lib/i18n";
 import styles from "./login.module.css";
 
 const initialState: LoginState = { status: "idle", message: "" };
 
-export default function LoginForm() {
+export default function LoginForm({ lang, t }: { lang: Lang; t: Dict["login"] }) {
   const [state, formAction, pending] = useActionState(signIn, initialState);
 
   if (state.status === "sent") {
@@ -19,20 +20,21 @@ export default function LoginForm() {
 
   return (
     <form action={formAction} className={styles.form}>
+      <input type="hidden" name="lang" value={lang} />
       <label htmlFor="email" className={styles.label}>
-        Email
+        {t.emailLabel}
       </label>
       <input
         id="email"
         name="email"
         type="email"
         autoComplete="email"
-        placeholder="you@company.com"
+        placeholder={t.placeholder}
         required
         className={styles.input}
       />
       <button type="submit" disabled={pending} className={styles.button}>
-        {pending ? "Sending…" : "Send sign-in link"}
+        {pending ? t.sending : t.submit}
       </button>
       {state.status === "error" && (
         <p className={styles.error} role="alert">

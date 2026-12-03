@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vaultviews.com"),
   title: "VaultViews",
   description: "Financial intelligence for banks: structured bank data with an analytical engine on top.",
 };

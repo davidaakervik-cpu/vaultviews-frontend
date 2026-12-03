@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { dict, parseLang } from "@/lib/i18n";
 
 export type LoginState = {
   status: "idle" | "sent" | "error";
@@ -17,10 +18,11 @@ async function getOrigin() {
 }
 
 export async function signIn(_prev: LoginState, formData: FormData): Promise<LoginState> {
+  const t = dict[parseLang(String(formData.get("lang") ?? ""))].login;
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
 
   if (!email || !email.includes("@")) {
-    return { status: "error", message: "Enter a valid email address." };
+    return { status: "error", message: t.invalidEmail };
   }
 
   const supabase = await createClient();
@@ -34,13 +36,10 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
   });
 
   if (error?.status === 429) {
-    return { status: "error", message: "Too many attempts. Wait a minute and try again." };
+    return { status: "error", message: t.tooMany };
   }
 
   // Same answer whether or not the address has access, so the form
   // does not reveal who is a user.
-  return {
-    status: "sent",
-    message: "If this address has access, a sign-in link is on its way. Check your inbox.",
-  };
+  return { status: "sent", message: t.sent };
 }

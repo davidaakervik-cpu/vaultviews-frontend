@@ -18,14 +18,20 @@ export type MacroRow = {
 
 export type Point = { t: number; v: number };
 
+export type MacroResult = { rows: MacroRow[] | null; reason?: "env" | "query" | "empty" | "exception" };
+
 /**
  * Reads the public, read-only chart view (public.public_macro_chart_data).
- * Returns null if the data cannot be loaded, so the page still renders.
+ * Never throws: on failure it returns rows = null and a coarse reason, so the
+ * page still renders and the cause shows up in the build log.
  */
-export async function getMacroRows(): Promise<MacroRow[] | null> {
+export async function getMacroRows(): Promise<MacroResult> {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return null;
+  if (!url || !key) {
+    console.error("[macro] missing NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY");
+    return { rows: null, reason: "env" };
+  }
 
   try {
     const supabase = createClient(url, key, {
@@ -42,10 +48,18 @@ export async function getMacroRows(): Promise<MacroRow[] | null> {
       .order("period_end", { ascending: true })
       .limit(5000);
 
-    if (error || !data || data.length === 0) return null;
-    return data.map((r) => ({ ...r, value: Number(r.value) })) as MacroRow[];
-  } catch {
-    return null;
+    if (error) {
+      console.error("[macro] query failed:", error.message);
+      return { rows: null, reason: "query" };
+    }
+    if (!data || data.length === 0) {
+      console.error("[macro] query returned no rows");
+      return { rows: null, reason: "empty" };
+    }
+    return { rows: data.map((r) => ({ ...r, value: Number(r.value) })) as MacroRow[] };
+  } catch (e) {
+    console.error("[macro] exception:", e instanceof Error ? e.message : String(e));
+    return { rows: null, reason: "exception" };
   }
 }
 

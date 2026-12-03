@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import LoginForm from "./LoginForm";
 import styles from "./login.module.css";
 import { dict, homePath, parseLang } from "@/lib/i18n";
@@ -17,8 +18,8 @@ export default async function LoginPage({
   return (
     <main className={styles.wrap} lang={dict[lang].htmlLang}>
       <div className={styles.card}>
-        <Link href={homePath(lang)} className={styles.brand}>
-          VaultViews
+        <Link href={homePath(lang)} className={styles.brand} aria-label="VaultViews">
+          <Logo height={32} />
         </Link>
         <h1 className={styles.title}>{t.title}</h1>
         <p className={styles.lead}>{t.lead}</p>

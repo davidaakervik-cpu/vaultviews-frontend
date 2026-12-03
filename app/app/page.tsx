@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Logo from "@/components/Logo";
 import { createClient } from "@/lib/supabase/server";
 import styles from "./app.module.css";
 
@@ -18,7 +19,9 @@ export default async function AppHome() {
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
-        <span className={styles.brand}>VaultViews</span>
+        <span className={styles.brand}>
+          <Logo height={28} />
+        </span>
         <div className={styles.user}>
           <span className={styles.email}>{user.email}</span>
           <form action="/auth/signout" method="post">

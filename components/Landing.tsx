@@ -1,4 +1,5 @@
 import styles from "./Landing.module.css";
+import Logo from "./Logo";
 import MacroChart, { type ChartSeries } from "./MacroChart";
 import { dict, homePath, loginPath, type Lang } from "@/lib/i18n";
 import { SERIES, getMacroRows, labelFor, seriesPoints, spreadPoints } from "@/lib/macro";
@@ -78,13 +79,7 @@ export default async function Landing({ lang }: { lang: Lang }) {
       <div className={styles.headerBar}>
         <header className={styles.header}>
           <a href="#top" className={styles.brand} aria-label={t.nav.home}>
-            <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
-              <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" strokeWidth="2" />
-              <circle cx="16" cy="16" r="8" fill="none" stroke="currentColor" strokeWidth="2" opacity="0.55" />
-              <path d="M16 16 L16 4" stroke="var(--brass)" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="16" cy="16" r="2.2" fill="var(--brass)" />
-            </svg>
-            <span>VaultViews</span>
+            <Logo height={34} />
           </a>
 
           <nav className={styles.nav} aria-label={t.nav.primary}>

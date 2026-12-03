@@ -30,5 +30,12 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  return { response, user };
+  // Assurance level: aal2 means the user has also passed two-step verification in this session.
+  let aal: "aal1" | "aal2" | null = null;
+  if (user) {
+    const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    aal = data?.currentLevel ?? null;
+  }
+
+  return { response, user, aal };
 }

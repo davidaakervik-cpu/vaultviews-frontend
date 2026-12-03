@@ -1,6 +1,6 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { dict, parseLang } from "@/lib/i18n";
 
@@ -18,7 +18,9 @@ async function getOrigin() {
 }
 
 export async function signIn(_prev: LoginState, formData: FormData): Promise<LoginState> {
-  const t = dict[parseLang(String(formData.get("lang") ?? ""))].login;
+  const lang = parseLang(String(formData.get("lang") ?? ""));
+  const t = dict[lang].login;
+  (await cookies()).set("vv_lang", lang, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
 
   if (!email || !email.includes("@")) {

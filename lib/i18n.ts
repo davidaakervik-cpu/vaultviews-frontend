@@ -6,7 +6,7 @@ const en = {
   meta: {
     title: "VaultViews | Financial intelligence for financial institutions",
     description:
-      "Structured data on banks and other financial institutions, with an analytical engine on top. Interactive views of Norwegian interest rates.",
+      "Structured data on financial institutions, with an analytical engine on top. Interactive views of Norwegian interest rates.",
   },
   nav: {
     insights: "Insights",
@@ -20,7 +20,7 @@ const en = {
   hero: {
     eyebrow: "Financial intelligence for financial institutions",
     title: "Financial data you can trace, compare and trust.",
-    lead: "VaultViews brings reporting from banks and other financial institutions into one structured database and puts an analytical engine on top of it. Built for analysts, treasurers and credit professionals who need the numbers and the source behind them.",
+    lead: "VaultViews brings reporting from financial institutions into one structured database and puts an analytical engine on top of it. Built for analysts, treasurers and credit professionals who need the numbers and the source behind them.",
     ctaPrimary: "Sign in",
     ctaSecondary: "See the data",
     note: "Access is by invitation. Sign in with a one-time link sent to your email.",
@@ -94,7 +94,6 @@ const en = {
       "Regulatory and register data",
       "Covered bond cover pools",
     ],
-    scope: "Banks today. Insurance companies and covered bond issuers are being added.",
   },
   cta: {
     title: "Ready to take a look?",
@@ -126,7 +125,7 @@ const no: Dict = {
   meta: {
     title: "VaultViews | Finansiell innsikt for finansinstitusjoner",
     description:
-      "Strukturerte data om banker og andre finansinstitusjoner, med en analysemotor på toppen. Interaktive visninger av norske renter.",
+      "Strukturerte data om finansinstitusjoner, med en analysemotor på toppen. Interaktive visninger av norske renter.",
   },
   nav: {
     insights: "Innsikt",
@@ -140,7 +139,7 @@ const no: Dict = {
   hero: {
     eyebrow: "Finansiell innsikt for finansinstitusjoner",
     title: "Finansdata du kan spore, sammenligne og stole på.",
-    lead: "VaultViews samler rapporteringen fra banker og andre finansinstitusjoner i én strukturert database og legger en analysemotor oppå. Laget for analytikere, treasurere og kredittfolk som trenger tallene og kilden bak dem.",
+    lead: "VaultViews samler rapporteringen fra finansinstitusjoner i én strukturert database og legger en analysemotor oppå. Laget for analytikere, treasurere og kredittfolk som trenger tallene og kilden bak dem.",
     ctaPrimary: "Logg inn",
     ctaSecondary: "Se dataene",
     note: "Tilgang er etter invitasjon. Logg inn med en engangslenke som sendes til e-posten din.",
@@ -214,7 +213,6 @@ const no: Dict = {
       "Tilsyns- og registerdata",
       "Sikkerhetsmasser for obligasjoner med fortrinnsrett",
     ],
-    scope: "Banker i dag. Forsikringsselskaper og OMF-utstedere legges til.",
   },
   cta: {
     title: "Klar for å ta en titt?",

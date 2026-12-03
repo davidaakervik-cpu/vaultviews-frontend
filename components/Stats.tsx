@@ -32,13 +32,11 @@ export default function Stats({
   title,
   items,
   coverage,
-  scope,
   locale,
 }: {
   title: string;
   items: Item[];
   coverage: string;
-  scope: string;
   locale: string;
 }) {
   const ref = useRef<HTMLElement>(null);
@@ -69,7 +67,7 @@ export default function Stats({
             </div>
           ))}
         </dl>
-        <p className={styles.note}>{coverage}. {scope}</p>
+        <p className={styles.note}>{coverage}</p>
       </div>
     </section>
   );

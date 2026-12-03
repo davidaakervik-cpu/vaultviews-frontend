@@ -135,7 +135,6 @@ export default async function Landing({ lang }: { lang: Lang }) {
               { label: t.stats.items.macro, value: stats.macro_series },
             ]}
             coverage={t.stats.coverage.replace("{from}", String(stats.first_year)).replace("{to}", String(stats.last_year))}
-            scope={t.data.scope}
           />
         )}
 
@@ -170,7 +169,6 @@ export default async function Landing({ lang }: { lang: Lang }) {
               <li key={c}>{c}</li>
             ))}
           </ul>
-          <p className={styles.source}>{t.data.scope}</p>
         </section>
 
         <section className={styles.cta}>

@@ -1,5 +1,8 @@
 import styles from "./Landing.module.css";
+import DotFlow from "./dots/DotFlow";
 import Logo from "./Logo";
+import Reveal from "./Reveal";
+import Story from "./Story";
 import MacroChart, { type ChartSeries } from "./MacroChart";
 import { dict, homePath, loginPath, type Lang } from "@/lib/i18n";
 import { SERIES, getMacroRows, labelFor, seriesPoints, spreadPoints } from "@/lib/macro";
@@ -99,6 +102,9 @@ export default async function Landing({ lang }: { lang: Lang }) {
 
       <main id="top">
         <section className={styles.hero}>
+          <div className={styles.heroDots} aria-hidden="true">
+            <DotFlow />
+          </div>
           <div className={styles.heroText}>
             <p className={styles.eyebrow}>{t.hero.eyebrow}</p>
             <h1>{t.hero.title}</h1>
@@ -110,42 +116,13 @@ export default async function Landing({ lang }: { lang: Lang }) {
             <p className={styles.note}>{t.hero.note}</p>
           </div>
 
-          <div className={styles.heroArt} aria-hidden="true">
-            <svg viewBox="0 0 420 360">
-              <defs>
-                <linearGradient id="vv-fade" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="var(--brass)" stopOpacity="0.35" />
-                  <stop offset="1" stopColor="var(--brass)" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <rect x="1" y="1" width="418" height="358" rx="18" fill="var(--panel)" stroke="var(--line)" />
-              <g stroke="var(--line)" strokeWidth="1">
-                <line x1="30" y1="80" x2="390" y2="80" />
-                <line x1="30" y1="140" x2="390" y2="140" />
-                <line x1="30" y1="200" x2="390" y2="200" />
-                <line x1="30" y1="260" x2="390" y2="260" />
-              </g>
-              <path d="M30 250 L90 228 L150 236 L210 180 L270 168 L330 120 L390 96 L390 290 L30 290 Z" fill="url(#vv-fade)" />
-              <path
-                d="M30 250 L90 228 L150 236 L210 180 L270 168 L330 120 L390 96"
-                fill="none"
-                stroke="var(--brass)"
-                strokeWidth="3"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-              />
-              <path
-                d="M30 270 L90 262 L150 254 L210 246 L270 226 L330 214 L390 196"
-                fill="none"
-                stroke="var(--steel)"
-                strokeWidth="2.5"
-                strokeDasharray="2 7"
-                strokeLinecap="round"
-              />
-              <circle cx="390" cy="96" r="5" fill="var(--brass)" />
-            </svg>
-          </div>
         </section>
+
+        <section className={styles.intro}>
+          <Reveal text={t.intro.text} />
+        </section>
+
+        <Story title={t.story.title} steps={t.story.steps} sources={t.story.sources} />
 
         <section id="insights" className={styles.section}>
           <h2>{t.insights.title}</h2>

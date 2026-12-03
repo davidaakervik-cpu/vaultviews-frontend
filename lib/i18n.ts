@@ -25,6 +25,18 @@ const en = {
     ctaSecondary: "See the data",
     note: "Access is by invitation. Sign in with a one-time link sent to your email.",
   },
+  intro: {
+    text: "Every bank publishes its numbers in its own way. VaultViews gathers them, gives them one structure and keeps the link back to the source, so you can spend your time on the analysis instead of the clean-up.",
+  },
+  story: {
+    title: "From scattered reports to one clear picture",
+    sources: ["Annual reports", "Pillar 3", "Registers", "Regulatory data", "Market data"],
+    steps: [
+      { n: "01", title: "Collect", text: "Annual reports, Pillar 3 disclosures, registers and regulatory data are gathered from the original sources, bank by bank and year by year." },
+      { n: "02", title: "Structure", text: "Every figure is mapped to a common definition and stored with its source, so banks and periods can be compared without guesswork." },
+      { n: "03", title: "Analyze", text: "The analytical engine turns the structured data into trends, peer comparisons and answers you can trace back to the page they came from." },
+    ],
+  },
   insights: {
     title: "Norwegian interest rates at a glance",
     lead: "Selected series from the VaultViews macro database. Hover over a chart for exact values, and change the period or series with the buttons.",
@@ -126,6 +138,18 @@ const no: Dict = {
     ctaPrimary: "Logg inn",
     ctaSecondary: "Se dataene",
     note: "Tilgang er etter invitasjon. Logg inn med en engangslenke som sendes til e-posten din.",
+  },
+  intro: {
+    text: "Hver bank publiserer tallene sine på sin egen måte. VaultViews samler dem, gir dem én struktur og beholder koblingen tilbake til kilden, slik at du kan bruke tiden på analysen i stedet for opprydding.",
+  },
+  story: {
+    title: "Fra spredte rapporter til ett tydelig bilde",
+    sources: ["Årsrapporter", "Pilar 3", "Registre", "Tilsynsdata", "Markedsdata"],
+    steps: [
+      { n: "01", title: "Samle", text: "Årsrapporter, Pilar 3-rapportering, registre og tilsynsdata hentes fra originalkildene, bank for bank og år for år." },
+      { n: "02", title: "Strukturer", text: "Hvert tall knyttes til en felles definisjon og lagres med kilden, slik at banker og perioder kan sammenlignes uten gjetting." },
+      { n: "03", title: "Analyser", text: "Analysemotoren gjør de strukturerte dataene om til trender, sammenligninger mellom banker og svar du kan spore tilbake til siden de kom fra." },
+    ],
   },
   insights: {
     title: "Norske renter i korte trekk",

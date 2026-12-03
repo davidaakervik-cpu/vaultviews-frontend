@@ -7,7 +7,7 @@ const display = Outfit({ subsets: ["latin"], weight: ["200", "300", "400", "600"
 export const metadata: Metadata = {
   metadataBase: new URL("https://vaultviews.com"),
   title: "VaultViews",
-  description: "Financial intelligence for banks: structured bank data with an analytical engine on top.",
+  description: "Financial intelligence for financial institutions: structured data on banks and more, with an analytical engine on top.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

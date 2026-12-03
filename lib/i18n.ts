@@ -4,9 +4,9 @@ const en = {
   htmlLang: "en",
   locale: "en-GB",
   meta: {
-    title: "VaultViews | Financial intelligence for banks",
+    title: "VaultViews | Financial intelligence for financial institutions",
     description:
-      "Structured bank data with an analytical engine on top. Interactive views of Norwegian interest rates and bank funding.",
+      "Structured data on banks and other financial institutions, with an analytical engine on top. Interactive views of Norwegian interest rates.",
   },
   nav: {
     insights: "Insights",
@@ -18,24 +18,29 @@ const en = {
     primary: "Primary",
   },
   hero: {
-    eyebrow: "Financial intelligence for banks",
-    title: "Bank data you can trace, compare and trust.",
-    lead: "VaultViews brings bank reporting into one structured database and puts an analytical engine on top of it. Built for analysts, treasurers and credit professionals who need the numbers and the source behind them.",
+    eyebrow: "Financial intelligence for financial institutions",
+    title: "Financial data you can trace, compare and trust.",
+    lead: "VaultViews brings reporting from banks and other financial institutions into one structured database and puts an analytical engine on top of it. Built for analysts, treasurers and credit professionals who need the numbers and the source behind them.",
     ctaPrimary: "Sign in",
     ctaSecondary: "See the data",
     note: "Access is by invitation. Sign in with a one-time link sent to your email.",
   },
   intro: {
-    text: "Every bank publishes its numbers in its own way. VaultViews gathers them, gives them one structure and keeps the link back to the source, so you can spend your time on the analysis instead of the clean-up.",
+    text: "Every institution publishes its numbers in its own way. VaultViews gathers them, gives them one structure and keeps the link back to the source, so you can spend your time on the analysis instead of the clean-up.",
   },
   story: {
     title: "From scattered reports to one clear picture",
     sources: ["Annual reports", "Pillar 3", "Registers", "Regulatory data", "Market data"],
     steps: [
-      { n: "01", title: "Collect", text: "Annual reports, Pillar 3 disclosures, registers and regulatory data are gathered from the original sources, bank by bank and year by year." },
-      { n: "02", title: "Structure", text: "Every figure is mapped to a common definition and stored with its source, so banks and periods can be compared without guesswork." },
+      { n: "01", title: "Collect", text: "Annual reports, Pillar 3 disclosures, registers and regulatory data are gathered from the original sources, institution by institution and year by year." },
+      { n: "02", title: "Structure", text: "Every figure is mapped to a common definition and stored with its source, so institutions and periods can be compared without guesswork." },
       { n: "03", title: "Analyze", text: "The analytical engine turns the structured data into trends, peer comparisons and answers you can trace back to the page they came from." },
     ],
+  },
+  stats: {
+    title: "The database in numbers",
+    items: { institutions: "Institutions", datapoints: "Data points", metrics: "Metrics", macro: "Macro series" },
+    coverage: "Coverage {from} to {to}",
   },
   insights: {
     title: "Norwegian interest rates at a glance",
@@ -64,11 +69,11 @@ const en = {
     },
   },
   platform: {
-    title: "One place for the numbers behind the banks",
+    title: "One place for the numbers behind financial institutions",
     features: [
       {
         title: "One structured source",
-        text: "Bank reporting is collected into a single database where every figure is keyed to bank, period, scope and accounting standard, so numbers line up instead of living in separate spreadsheets.",
+        text: "Reporting is collected into a single database where every figure is keyed to institution, period, scope and accounting standard, so numbers line up instead of living in separate spreadsheets.",
       },
       {
         title: "Traceable to the source",
@@ -76,7 +81,7 @@ const en = {
       },
       {
         title: "Built for comparison",
-        text: "Consistent metric definitions across parent and group reporting make it straightforward to compare banks, peer groups and periods side by side.",
+        text: "Consistent metric definitions across parent and group reporting make it straightforward to compare institutions, peer groups and periods side by side.",
       },
     ],
   },
@@ -89,6 +94,7 @@ const en = {
       "Regulatory and register data",
       "Covered bond cover pools",
     ],
+    scope: "Banks today. Insurance companies and covered bond issuers are being added.",
   },
   cta: {
     title: "Ready to take a look?",
@@ -118,9 +124,9 @@ const no: Dict = {
   htmlLang: "nb",
   locale: "nb-NO",
   meta: {
-    title: "VaultViews | Finansiell innsikt for banker",
+    title: "VaultViews | Finansiell innsikt for finansinstitusjoner",
     description:
-      "Strukturerte bankdata med en analysemotor på toppen. Interaktive visninger av norske renter og bankenes finansiering.",
+      "Strukturerte data om banker og andre finansinstitusjoner, med en analysemotor på toppen. Interaktive visninger av norske renter.",
   },
   nav: {
     insights: "Innsikt",
@@ -132,24 +138,29 @@ const no: Dict = {
     primary: "Hovedmeny",
   },
   hero: {
-    eyebrow: "Finansiell innsikt for banker",
-    title: "Bankdata du kan spore, sammenligne og stole på.",
-    lead: "VaultViews samler bankenes rapportering i én strukturert database og legger en analysemotor oppå. Laget for analytikere, treasurere og kredittfolk som trenger tallene og kilden bak dem.",
+    eyebrow: "Finansiell innsikt for finansinstitusjoner",
+    title: "Finansdata du kan spore, sammenligne og stole på.",
+    lead: "VaultViews samler rapporteringen fra banker og andre finansinstitusjoner i én strukturert database og legger en analysemotor oppå. Laget for analytikere, treasurere og kredittfolk som trenger tallene og kilden bak dem.",
     ctaPrimary: "Logg inn",
     ctaSecondary: "Se dataene",
     note: "Tilgang er etter invitasjon. Logg inn med en engangslenke som sendes til e-posten din.",
   },
   intro: {
-    text: "Hver bank publiserer tallene sine på sin egen måte. VaultViews samler dem, gir dem én struktur og beholder koblingen tilbake til kilden, slik at du kan bruke tiden på analysen i stedet for opprydding.",
+    text: "Hver institusjon publiserer tallene sine på sin egen måte. VaultViews samler dem, gir dem én struktur og beholder koblingen tilbake til kilden, slik at du kan bruke tiden på analysen i stedet for opprydding.",
   },
   story: {
     title: "Fra spredte rapporter til ett tydelig bilde",
     sources: ["Årsrapporter", "Pilar 3", "Registre", "Tilsynsdata", "Markedsdata"],
     steps: [
-      { n: "01", title: "Samle", text: "Årsrapporter, Pilar 3-rapportering, registre og tilsynsdata hentes fra originalkildene, bank for bank og år for år." },
-      { n: "02", title: "Strukturer", text: "Hvert tall knyttes til en felles definisjon og lagres med kilden, slik at banker og perioder kan sammenlignes uten gjetting." },
-      { n: "03", title: "Analyser", text: "Analysemotoren gjør de strukturerte dataene om til trender, sammenligninger mellom banker og svar du kan spore tilbake til siden de kom fra." },
+      { n: "01", title: "Samle", text: "Årsrapporter, Pilar 3-rapportering, registre og tilsynsdata hentes fra originalkildene, institusjon for institusjon og år for år." },
+      { n: "02", title: "Strukturer", text: "Hvert tall knyttes til en felles definisjon og lagres med kilden, slik at institusjoner og perioder kan sammenlignes uten gjetting." },
+      { n: "03", title: "Analyser", text: "Analysemotoren gjør de strukturerte dataene om til trender, sammenligninger mellom institusjoner og svar du kan spore tilbake til siden de kom fra." },
     ],
+  },
+  stats: {
+    title: "Databasen i tall",
+    items: { institutions: "Institusjoner", datapoints: "Datapunkter", metrics: "Måltall", macro: "Makroserier" },
+    coverage: "Dekning {from} til {to}",
   },
   insights: {
     title: "Norske renter i korte trekk",
@@ -178,11 +189,11 @@ const no: Dict = {
     },
   },
   platform: {
-    title: "Ett sted for tallene bak bankene",
+    title: "Ett sted for tallene bak finansinstitusjonene",
     features: [
       {
         title: "Én strukturert kilde",
-        text: "Bankenes rapportering samles i én database der hvert tall er knyttet til bank, periode, konsernnivå og regnskapsstandard, slik at tallene passer sammen i stedet for å ligge i separate regneark.",
+        text: "Rapporteringen samles i én database der hvert tall er knyttet til institusjon, periode, konsernnivå og regnskapsstandard, slik at tallene passer sammen i stedet for å ligge i separate regneark.",
       },
       {
         title: "Sporbar til kilden",
@@ -190,7 +201,7 @@ const no: Dict = {
       },
       {
         title: "Bygget for sammenligning",
-        text: "Konsistente måltalldefinisjoner på tvers av mor- og konsernrapportering gjør det enkelt å sammenligne banker, grupper og perioder side om side.",
+        text: "Konsistente måltalldefinisjoner på tvers av mor- og konsernrapportering gjør det enkelt å sammenligne institusjoner, grupper og perioder side om side.",
       },
     ],
   },
@@ -203,6 +214,7 @@ const no: Dict = {
       "Tilsyns- og registerdata",
       "Sikkerhetsmasser for obligasjoner med fortrinnsrett",
     ],
+    scope: "Banker i dag. Forsikringsselskaper og OMF-utstedere legges til.",
   },
   cta: {
     title: "Klar for å ta en titt?",

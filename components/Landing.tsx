@@ -2,9 +2,11 @@ import styles from "./Landing.module.css";
 import DotFlow from "./dots/DotFlow";
 import Logo from "./Logo";
 import Reveal from "./Reveal";
+import Stats from "./Stats";
 import Story from "./Story";
 import MacroChart, { type ChartSeries } from "./MacroChart";
 import { dict, homePath, loginPath, type Lang } from "@/lib/i18n";
+import { getStats } from "@/lib/stats";
 import { SERIES, getMacroRows, labelFor, seriesPoints, spreadPoints } from "@/lib/macro";
 
 const BRASS = "#c9a24b";
@@ -13,7 +15,7 @@ const STEEL = "#7f9cc9";
 export default async function Landing({ lang }: { lang: Lang }) {
   const t = dict[lang];
   const login = loginPath(lang);
-  const { rows, reason } = await getMacroRows();
+  const [{ rows, reason }, stats] = await Promise.all([getMacroRows(), getStats()]);
 
   let charts: React.ReactNode = <p className={styles.unavailable} data-reason={reason}>{t.insights.unavailable}</p>;
   let sourceNote: string | null = null;
@@ -122,6 +124,21 @@ export default async function Landing({ lang }: { lang: Lang }) {
           <Reveal text={t.intro.text} />
         </section>
 
+        {stats && (
+          <Stats
+            title={t.stats.title}
+            locale={t.locale}
+            items={[
+              { label: t.stats.items.institutions, value: stats.institutions },
+              { label: t.stats.items.datapoints, value: stats.datapoints },
+              { label: t.stats.items.metrics, value: stats.metrics },
+              { label: t.stats.items.macro, value: stats.macro_series },
+            ]}
+            coverage={t.stats.coverage.replace("{from}", String(stats.first_year)).replace("{to}", String(stats.last_year))}
+            scope={t.data.scope}
+          />
+        )}
+
         <Story title={t.story.title} steps={t.story.steps} sources={t.story.sources} />
 
         <section id="insights" className={styles.section}>
@@ -153,6 +170,7 @@ export default async function Landing({ lang }: { lang: Lang }) {
               <li key={c}>{c}</li>
             ))}
           </ul>
+          <p className={styles.source}>{t.data.scope}</p>
         </section>
 
         <section className={styles.cta}>

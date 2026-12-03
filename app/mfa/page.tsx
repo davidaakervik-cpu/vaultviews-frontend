@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import DotFlow from "@/components/dots/DotFlow";
 import Logo from "@/components/Logo";
 import MfaForm from "./MfaForm";
 import styles from "../login/login.module.css";
@@ -14,9 +15,12 @@ export default async function MfaPage({ searchParams }: { searchParams: Promise<
 
   return (
     <main className={styles.wrap} lang={dict[lang].htmlLang}>
+      <div className={styles.dots} aria-hidden="true">
+        <DotFlow />
+      </div>
       <div className={styles.card}>
         <div className={styles.brand}>
-          <Logo height={40} />
+          <Logo height={72} />
         </div>
         <MfaForm t={t} />
         <form action="/auth/signout" method="post">

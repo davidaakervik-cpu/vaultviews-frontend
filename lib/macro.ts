@@ -18,6 +18,8 @@ export type MacroRow = {
 
 export type Point = { t: number; v: number };
 
+function hostOf(u: string) { try { return new URL(u).host; } catch { return "invalid-url:" + JSON.stringify(u.slice(0, 12)); } } // TEMP-DEBUG
+
 export type MacroResult = { rows: MacroRow[] | null; reason?: "env" | "query" | "empty" | "exception"; detail?: string };
 
 /**
@@ -36,10 +38,6 @@ export async function getMacroRows(): Promise<MacroResult> {
   try {
     const supabase = createClient(url, key, {
       auth: { persistSession: false, autoRefreshToken: false },
-      global: {
-        // Cache for an hour so the landing page stays static and fast.
-        fetch: (input, init) => fetch(input, { ...init, next: { revalidate: 3600 } }),
-      },
     });
 
     const { data, error } = await supabase
@@ -50,7 +48,7 @@ export async function getMacroRows(): Promise<MacroResult> {
 
     if (error) {
       console.error("[macro] query failed:", error.message);
-      return { rows: null, reason: "query", detail: String(error.message).slice(0, 160) }; // TEMP-DEBUG
+      return { rows: null, reason: "query", detail: String(error.message).slice(0, 120) + " | host=" + hostOf(url) }; // TEMP-DEBUG
     }
     if (!data || data.length === 0) {
       console.error("[macro] query returned no rows");

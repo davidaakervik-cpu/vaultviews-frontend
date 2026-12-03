@@ -19,7 +19,7 @@ export default async function LoginPage({
     <main className={styles.wrap} lang={dict[lang].htmlLang}>
       <div className={styles.card}>
         <Link href={homePath(lang)} className={styles.brand} aria-label="VaultViews">
-          <Logo height={32} />
+          <Logo height={40} />
         </Link>
         <h1 className={styles.title}>{t.title}</h1>
         <p className={styles.lead}>{t.lead}</p>

@@ -20,7 +20,7 @@ export default async function AppHome() {
     <div className={styles.shell}>
       <header className={styles.header}>
         <span className={styles.brand}>
-          <Logo height={28} />
+          <Logo height={36} />
         </span>
         <div className={styles.user}>
           <span className={styles.email}>{user.email}</span>

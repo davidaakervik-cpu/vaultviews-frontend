@@ -1,4 +1,5 @@
 import Link from "next/link";
+import DotFlow from "@/components/dots/DotFlow";
 import Logo from "@/components/Logo";
 import LoginForm from "./LoginForm";
 import styles from "./login.module.css";
@@ -17,9 +18,12 @@ export default async function LoginPage({
 
   return (
     <main className={styles.wrap} lang={dict[lang].htmlLang}>
+      <div className={styles.dots} aria-hidden="true">
+        <DotFlow />
+      </div>
       <div className={styles.card}>
         <Link href={homePath(lang)} className={styles.brand} aria-label="VaultViews">
-          <Logo height={40} />
+          <Logo height={72} />
         </Link>
         <h1 className={styles.title}>{t.title}</h1>
         <p className={styles.lead}>{t.lead}</p>

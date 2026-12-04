@@ -84,7 +84,7 @@ export default async function Landing({ lang }: { lang: Lang }) {
       <div className={styles.headerBar}>
         <header className={styles.header}>
           <a href="#top" className={styles.brand} aria-label={t.nav.home}>
-            <Logo height={60} />
+            <Logo height={76} />
           </a>
 
           <nav className={styles.nav} aria-label={t.nav.primary}>

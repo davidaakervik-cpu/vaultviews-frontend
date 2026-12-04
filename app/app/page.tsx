@@ -16,19 +16,32 @@ export default async function AppHome() {
     redirect("/login");
   }
 
+  const meta = (user.user_metadata ?? {}) as Record<string, unknown>;
+  const fullName =
+    typeof meta.full_name === "string" && meta.full_name.trim()
+      ? meta.full_name.trim()
+      : typeof meta.name === "string" && meta.name.trim()
+        ? meta.name.trim()
+        : null;
+  const displayName = fullName ?? user.email;
+
   return (
     <div className={styles.shell}>
-      <header className={styles.header}>
+      <header className={styles.headerBar}>
+        <div className={styles.header}>
         <span className={styles.brand}>
-          <Logo height={36} />
+          <Logo height={76} />
         </span>
         <div className={styles.user}>
-          <span className={styles.email}>{user.email}</span>
+          <span className={styles.email} title={user.email ?? undefined}>
+            {displayName}
+          </span>
           <form action="/auth/signout" method="post">
             <button type="submit" className={styles.signout}>
               Sign out
             </button>
           </form>
+        </div>
         </div>
       </header>
 
